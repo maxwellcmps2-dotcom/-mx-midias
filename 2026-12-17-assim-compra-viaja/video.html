@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<!-- Camada de texto transparente sobre bg.mp4 (ffmpeg):
+     s1 clipe real de pacotes em tela cheia (Drive pacotes-prontos-envio-pilha-01.mp4, 0-1,8 s, recorte 608x1080 em x=300, gblur 5) + gancho "Assim sua compra viaja";
+     s2 o caminho em 3 paradas (Ciudad del Este / cruza a fronteira / seu estado) sobre o mesmo clipe borrado (1,8-3,4 s recorte x=20 gblur 8; 2,7-4,95 s recorte 540x960 em x=560 gblur 9 com zoom);
+     s3 mapa com rotas para 5 capitais + "A Campos Logística envia do Paraguai para todo o Brasil";
+     s4 fundo creme com CTA "Marca quem precisa ver isso". -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent}
+body{width:1080px;height:1920px;overflow:hidden;font-family:Poppins,'Noto Color Emoji',sans-serif;position:relative}
+.sc{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0;overflow:hidden}
+.mono{font-family:Inter,sans-serif;font-weight:600;letter-spacing:5px;text-transform:uppercase}
+.o{color:#F26B1D}
+.w{display:inline-block}
+.ln{white-space:nowrap}
+.stop{position:absolute;left:250px;width:760px;color:#fff;text-shadow:0 6px 26px rgba(0,0,0,.55)}
+.stop .k{font-family:Inter,sans-serif;font-weight:700;font-size:30px;letter-spacing:6px;color:#F7C3A3;text-transform:uppercase}
+.stop .v{font-weight:700;font-size:74px;line-height:1.08;white-space:nowrap}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+</style></head><body>
+
+<div class="sc" id="s1">
+  <div style="position:absolute;left:0;top:0;width:1080px;height:720px;background:linear-gradient(180deg,rgba(18,38,63,.95) 0%,rgba(18,38,63,.85) 68%,rgba(18,38,63,0) 100%)"></div>
+  <div class="mono" style="position:absolute;left:80px;top:170px;font-size:28px;color:#B8C4D4">Bastidor · Campos Logística</div>
+  <div id="h1" style="position:absolute;left:80px;top:230px;width:920px;font-weight:700;color:#fff;line-height:1.12">
+    <div class="ln" style="font-size:132px"><span class="w">Assim</span> <span class="w">sua</span> <span class="w">📦</span></div>
+    <div class="ln" style="font-size:132px"><span class="w o">compra</span> <span class="w o">viaja</span></div>
+  </div>
+</div>
+
+<div class="sc" id="s2">
+  <div style="position:absolute;inset:0;background:rgba(18,38,63,.5)"></div>
+  <div class="mono" style="position:absolute;left:80px;top:200px;font-size:30px;color:#DDE4EC">O caminho da sua compra 🇵🇾 ➜ 🇧🇷</div>
+  <svg width="1080" height="1920" style="position:absolute;left:0;top:0">
+    <line x1="170" y1="640" x2="170" y2="1480" stroke="rgba(255,255,255,.35)" stroke-width="10" stroke-linecap="round" stroke-dasharray="4 22"/>
+    <line id="ln" x1="170" y1="640" x2="170" y2="640" stroke="#F26B1D" stroke-width="12" stroke-linecap="round"/>
+    <circle id="d1" cx="170" cy="640" r="34" fill="#F26B1D" stroke="#fff" stroke-width="8"/>
+    <circle id="d2" cx="170" cy="1060" r="34" fill="#F26B1D" stroke="#fff" stroke-width="8"/>
+    <circle id="d3" cx="170" cy="1480" r="34" fill="#F26B1D" stroke="#fff" stroke-width="8"/>
+    <circle id="tr" cx="170" cy="640" r="16" fill="#fff"/>
+  </svg>
+  <div class="stop" id="p1" style="top:578px"><div class="k">Sai de</div><div class="v">Ciudad del Este 🇵🇾</div></div>
+  <div class="stop" id="p2" style="top:998px"><div class="k">Depois</div><div class="v">cruza a <span class="o">fronteira</span></div></div>
+  <div class="stop" id="p3" style="top:1418px"><div class="k">E vai pro</div><div class="v">seu <span class="o">estado</span> 🏠</div></div>
+</div>
+
+<div class="sc" id="s3" style="background:#EFEAE0">
+  <div id="h3" style="position:absolute;left:80px;top:180px;width:940px;font-weight:700;color:#12263F;font-size:76px;line-height:1.14;z-index:3">
+    <div class="ln"><span class="w">A</span> <span class="w">Campos</span> <span class="w" style="color:#E8611A">Logística</span></div>
+    <div class="ln"><span class="w">envia</span> <span class="w">do</span> <span class="w" style="color:#E8611A">Paraguai</span> <span class="w">🇵🇾</span></div>
+    <div class="ln"><span class="w">para</span> <span class="w">todo</span> <span class="w">o</span> <span class="w" style="color:#E8611A">Brasil</span> <span class="w">🇧🇷</span></div>
+  </div>
+  <div id="persp" style="position:absolute;left:150px;top:560px;width:780px;height:866px;perspective:1500px">
+<svg id="map" width="780" height="866" viewBox="40 530 1000 1110">
+      <defs><clipPath id="cl"><rect x="40" y="530" width="1000" height="1110" rx="36"/></clipPath></defs>
+      <g clip-path="url(#cl)">
+        <rect x="40" y="530" width="1000" height="1110" fill="#F3EEE4"/>
+        <g fill="none" stroke="#E2D9C8" stroke-width="3">
+          <circle cx="300" cy="900" r="90"/><circle cx="300" cy="900" r="150"/><circle cx="300" cy="900" r="210"/>
+          <circle cx="420" cy="1300" r="70"/><circle cx="420" cy="1300" r="125"/>
+          <path d="M40 760 C260 720 420 820 620 760"/><path d="M40 1200 C200 1150 330 1250 520 1180"/>
+        </g>
+        <polygon fill="#D3DEE7" points="470,1640 563,1425 667,1395 740,1300 790,1130 812,1015 860,880 913,740 900,690 812,655 700,620 634,605 560,575 470,530 1040,530 1040,1640"/>
+        <text x="250" y="1600" font-family="Inter" font-weight="600" font-size="26" letter-spacing="8" fill="#9B8F7A">PARAGUAI</text>
+        <text x="300" y="860" font-family="Inter" font-weight="600" font-size="34" letter-spacing="14" fill="#B3A68E">BRASIL</text>
+        <path d="M317 1482 L250 1380 L330 1300 L360 1420 Z" fill="none" stroke="#C9BBA2" stroke-width="3" stroke-dasharray="8 8"/>
+        <g fill="none" stroke="#F26B1D" stroke-width="10" stroke-linecap="round">
+          <path id="r1" d="M317 1482 Q430 1400 563 1405"/>
+          <path id="r2" d="M563 1405 Q520 1260 523 1109"/>
+          <path id="r3" d="M523 1109 Q680 1020 812 1002"/>
+          <path id="r4" d="M523 1109 Q560 850 634 598"/>
+          <path id="r5" d="M523 1109 Q300 850 151 621"/>
+        </g>
+        <g id="pins"></g>
+        <circle id="truck" r="18" fill="#F26B1D" stroke="#fff" stroke-width="6" cx="317" cy="1482"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<div class="sc" id="s4" style="background:radial-gradient(circle at 50% 55%,#FFFFFF 0%,#F2EFE8 70%);color:#12263F">
+  <div id="lk" style="position:absolute;top:200px;left:0;width:1080px;display:flex;justify-content:center;align-items:center;gap:22px">
+    <svg width="110" height="110" viewBox="0 0 120 120"><path d="M93.7 88.3 A44 44 0 1 1 93.7 31.7" fill="none" stroke="#12263F" stroke-width="16" stroke-linecap="round"/><circle cx="93.7" cy="31.7" r="12" fill="#F26B1D"/></svg>
+    <div><div style="font-weight:700;font-size:72px;line-height:.95;letter-spacing:-2px">CAMPOS</div><div class="mono" style="font-size:21px;letter-spacing:12px;color:#55657A">Logística</div></div>
+  </div>
+  <div id="cta" style="position:absolute;top:420px;left:60px;width:960px;font-weight:700;font-size:96px;line-height:1.2;text-align:center">
+    <span class="w">Marca</span> <span class="w">quem</span><br><span class="w" style="color:#E8611A">precisa</span> <span class="w" style="color:#E8611A">ver</span><br><span class="w">isso</span> <span class="w">👇</span>
+  </div>
+  <div id="fv" style="position:absolute;top:880px;left:0;width:1080px;text-align:center;font-size:44px;font-weight:600;color:#55657A">iPhone <span style="color:#E8611A">R$ 300</span> · Android <span style="color:#E8611A">R$ 200</span></div>
+  <div id="w1" style="position:absolute;top:1150px;left:0;width:1080px;text-align:center;font-size:46px;font-weight:600">Chama no WhatsApp</div>
+  <div id="w2" style="position:absolute;top:1240px;left:140px;width:800px;height:140px;border-radius:70px;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:66px;font-weight:700">(98) 98113-1913</div>
+  <div id="w3" style="position:absolute;top:1430px;left:0;width:1080px;text-align:center;font-size:42px;font-weight:500;color:#55657A">Enviamos para todo o Brasil 🇧🇷</div>
+</div>
+<div id="flash"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eb=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+// cortes nos quadros do bg.mp4 (54, 102, 170, 262; fim 336); dentro de s3 troca de câmera em 7.85
+const S=[0,54/30,170/30,262/30,99]; const BG2=102/30, CAM=7.85;
+function split(a,b,words){const L=words.reduce((s,w)=>s+w.length+1,0);let k=a;return words.map(w=>{const d=(b-a)*(w.length+1)/L;const r=[k,k+d];k+=d;return r;});}
+// voz Bruno (início e 2 pausas encurtadas, sem atempo; silencedetect -35dB d=0.06)
+const W1=split(0.03,1.62,['Assim','sua','📦','compra','viaja']);
+const WB=split(3.42,5.51,['cruza','a','fronteira','e','vai','pro','seu','estado']);
+const K=[1.90,3.42,WB[3][0]];
+const W3=[...split(5.76,7.80,['A','Campos','Logística','envia','do','Paraguai','🇵🇾']),...split(7.90,8.58,['para','todo','o','Brasil','🇧🇷'])];
+const W4=split(8.83,10.38,['Marca','quem','precisa','ver','isso','👇']);
+const WA=9.6;
+const PINS=[[317,1482,'CIUDAD DEL ESTE 🇵🇾',5.75],[563,1405,'SÃO PAULO',6.35],[523,1109,'BRASÍLIA',6.8],[812,1002,'SALVADOR',7.25],[634,598,'SÃO LUÍS',7.55],[151,621,'MANAUS',7.7]];
+const RT=[[5.9,6.35],[6.35,6.8],[6.8,7.25],[6.8,7.55],[6.8,7.7]];
+const pinG=$('pins');
+PINS.forEach((q,i)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+  const lw=q[2].length*21+34, lx=i==0?-lw/2:(i==3?-lw-28:28), ly=i==0?34:-24;
+  g.innerHTML=`<circle r="22" fill="${i==0?'#F26B1D':'#12263F'}"/><circle r="8" fill="#fff"/><g transform="translate(${lx},${ly})"><rect width="${lw}" height="52" rx="12" fill="${i==0?'#E8611A':'#12263F'}"/><text x="${lw/2}" y="37" text-anchor="middle" font-family="Inter" font-weight="700" font-size="30" letter-spacing="2" fill="#fff">${q[2]}</text></g>`;
+  g.id='pin'+i;pinG.appendChild(g);});
+const R=[1,2,3,4,5].map(i=>$('r'+i)),L=R.map(r=>r.getTotalLength());
+window.cues=[{t:0.03,tipo:'impacto'},{t:S[1],tipo:'troca'},{t:K[0],tipo:'entra'},{t:BG2,tipo:'troca'},{t:K[1],tipo:'entra'},{t:K[2],tipo:'entra'},{t:S[2],tipo:'troca'},{t:6.35,tipo:'entra'},{t:7.7,tipo:'impacto'},{t:CAM,tipo:'troca'},{t:S[3],tipo:'troca'},{t:S[3]+0.05,tipo:'logo'},{t:WA,tipo:'cta'}];
+const ws1=[...document.querySelectorAll('#h1 .w')],ws3=[...document.querySelectorAll('#h3 .w')],ws4=[...document.querySelectorAll('#cta .w')];
+const STOPY=[640,1060,1480];
+window.setT=function(t){
+  ['s1','s2','s3','s4'].forEach((id,i)=>{$(id).style.opacity=(t>=S[i]&&t<S[i+1])?1:0;});
+  let f=0;[S[1],BG2,S[2],CAM,S[3]].forEach(x=>{const d=Math.abs(t-x);if(d<0.15)f=Math.max(f,1-d/0.15)});$('flash').style.opacity=f*0.7;
+  const z=1.05-0.05*eo(p(t,0,0.3));$('h1').style.transform=`scale(${z})`;$('h1').style.transformOrigin='left top';
+  ws1.forEach((w,i)=>{const on=t>=W1[i][0]&&t<W1[i][1]+0.05;w.style.textShadow=on?'0 0 30px rgba(242,107,29,.95)':'none';});
+  // s2: paradas
+  ['p1','p2','p3'].forEach((id,i)=>{const k=eb(p(t,K[i]-0.05,K[i]+0.3));$(id).style.opacity=p(t,K[i]-0.05,K[i]+0.08);$(id).style.transform=`translateX(${(1-k)*80}px)`;
+    const d=$('d'+(i+1));d.setAttribute('r',34*eb(p(t,K[i]-0.08,K[i]+0.22))+0.01);});
+  let y=640;
+  if(t>=K[0]) y=640+420*eo(p(t,K[0]+0.3,K[1]));
+  if(t>=K[1]) y=1060+420*eo(p(t,K[1]+0.3,K[2]));
+  $('ln').setAttribute('y2',y);$('tr').setAttribute('cy',y);
+  // s3: mapa
+  const a=t<CAM;
+  if(a){const u=p(t,S[2],CAM);$('map').style.transformOrigin='390px 600px';
+    $('map').style.transform=`rotateX(${30-6*u}deg) rotateZ(${-3+3*u}deg) scale(${1.08+0.04*u})`;}
+  else{const u=p(t,CAM,S[3]);$('map').style.transformOrigin='390px 430px';
+    $('map').style.transform=`rotateX(${12-4*u}deg) rotateZ(${1}deg) scale(${1.04+0.04*eo(u)})`;}
+  ws3.forEach((w,i)=>{w.style.opacity=t>=W3[i][0]-0.02?1:0.15;});
+  let truck=[317,1482];
+  R.forEach((r,i)=>{const k=eo(p(t,RT[i][0],RT[i][1]));r.style.strokeDasharray=L[i];r.style.strokeDashoffset=L[i]*(1-k);
+    if(i<2&&k>0){const pt=r.getPointAtLength(L[i]*k);truck=[pt.x,pt.y];}});
+  $('truck').setAttribute('cx',truck[0]);$('truck').setAttribute('cy',truck[1]);
+  PINS.forEach((q,i)=>{const s=eb(p(t,q[3],q[3]+0.3));$('pin'+i).setAttribute('transform',`translate(${q[0]},${q[1]}) scale(${s+0.001})`);});
+  // s4
+  const g=eb(p(t,S[3],S[3]+0.4));$('lk').style.transform=`scale(${0.75+0.25*g})`;
+  ws4.forEach((w,i)=>{w.style.opacity=t>=W4[i][0]-0.02?1:0.18;});
+  $('fv').style.opacity=eo(p(t,S[3]+0.3,S[3]+0.6));
+  const w=eb(p(t,WA,WA+0.4));const pulse=t>WA+0.5?1+0.035*Math.sin((t-WA-0.5)*7):1;
+  $('w2').style.transform=`scale(${(0.6+0.4*w)*pulse})`;$('w2').style.opacity=p(t,WA,WA+0.1);
+  $('w1').style.opacity=eo(p(t,WA-0.1,WA+0.2));$('w3').style.opacity=eo(p(t,WA+0.3,WA+0.6));
+};
+setT(0);window.ready=true;
+</script>
+</body></html>
